@@ -163,7 +163,9 @@ h1 {
   text-align: left;
   transition: border-color .16s ease, background .16s ease, transform .16s ease;
 }
-.choice-button:hover { transform: translateY(-2px); border-color: #9dcdb1; background: #f8fcf8; }
+@media (hover: hover) {
+  .choice-button:hover { transform: translateY(-2px); border-color: #9dcdb1; background: #f8fcf8; }
+}
 .choice-button:focus-visible, .next-button:focus-visible { outline: 3px solid #96d9bc; outline-offset: 3px; }
 .choice-title { font-size: 13px; font-weight: 700; line-height: 1.35; }
 
@@ -200,12 +202,22 @@ h1 {
   font-weight: 700;
   white-space: nowrap;
 }
-.next-button:hover { background: var(--green-dark); }
+@media (hover: hover) {
+  .next-button:hover { background: var(--green-dark); }
+}
 
 .game-footer { display: flex; justify-content: space-between; gap: 12px; margin: 15px 3px 0; color: #81958d; font-size: 11px; }
 .game-footer strong { color: #5e786e; }
 .goal-highlight { margin: 16px 0 -3px; color: var(--green-dark); font-size: 16px; font-weight: 800; text-align: center; }
 .goal-highlight strong { color: var(--green); font-size: 18px; }
+
+/* Mantiene los paneles cómodos en tablets y ventanas medianas. */
+@media (max-width: 800px) {
+  .dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .day-card { grid-column: 1 / -1; }
+  .result-panel { grid-template-columns: auto minmax(0, 1fr); }
+  .next-button { grid-column: 2; justify-self: start; }
+}
 
 /* Ajustes de distribución y tamaño para pantallas pequeñas. */
 @media (max-width: 650px) {
@@ -236,6 +248,28 @@ h1 {
   .score-label { font-size: 8px; }
   .next-button { grid-column: 2; justify-self: start; }
   .game-footer { flex-direction: column; }
+}
+
+/* Evita apretar la cabecera y los resultados en teléfonos estrechos. */
+@media (max-width: 480px) {
+  body { padding: 16px 12px 24px; }
+  .topbar { flex-direction: column; align-items: flex-start; gap: 7px; }
+  .chapter-label { font-size: 10px; }
+  .intro { min-height: 210px; padding: 22px 18px; }
+  .intro-copy { width: 100%; }
+  .intro-copy > p:last-child { max-width: 100%; }
+  .valley-art { left: 34%; opacity: .45; }
+  .dashboard { gap: 8px; }
+  .mission-card { padding: 17px 13px 18px; }
+  .mission-copy { gap: 10px; }
+  .mission-emoji { width: 42px; height: 42px; font-size: 22px; }
+  .mission-copy h2 { font-size: 20px; }
+  .result-panel { grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
+  .result-panel > div { min-width: 0; }
+  .score-summary { grid-template-columns: 1fr; }
+  .next-button { grid-column: 1 / -1; justify-self: stretch; }
+  .goal-highlight { font-size: 14px; }
+  .goal-highlight strong { font-size: 16px; }
 }
 
 /* Reduce animaciones para personas que prefieren menos movimiento. */
