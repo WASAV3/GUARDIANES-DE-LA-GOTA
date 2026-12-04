@@ -184,7 +184,3 @@ el["next-button"].onclick = () => {
 };
 
 render();
-
-};
-
-render();
