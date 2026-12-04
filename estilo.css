@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap');
+
+/* Colores, tipografía y reglas globales compartidas por toda la página. */
+:root {
+  color-scheme: light;
+  --ink: #193a36;
+  --muted: #64807a;
+  --green: #23876c;
+  --green-dark: #17684f;
+  --mint: #e9f5ef;
+  --line: #e4eee8;
+  --paper: #fff;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+/* Fondo, márgenes y ancho general de la página. */
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px 20px 40px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 0%, #f5faf5 0, transparent 38%),
+    #f5f8f5;
+}
+
+button { font: inherit; }
+
+/* Tamaño y distribución de la aplicación y su cabecera. */
+.game-shell { width: min(100%, 900px); margin: 0 auto; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand strong { color: var(--green); }
+.brand-icon { font-size: 25px; }
+.chapter-label, .eyebrow, .mission-tag, .mission-step {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+.chapter-label { color: #769087; }
+
+/* Panel de presentación y paisaje decorativo del valle. */
+.intro {
+  position: relative;
+  display: flex;
+  min-height: 218px;
+  overflow: hidden;
+  align-items: center;
+  padding: 34px 40px;
+  border: 1px solid #e1eee5;
+  border-radius: 22px;
+  background: linear-gradient(112deg, #eaf6ed 0%, #eef7ee 56%, #d7eee3 100%);
+}
+
+.intro-copy { position: relative; z-index: 1; width: min(58%, 470px); }
+.eyebrow { margin: 0 0 9px; color: var(--green); }
+
+h1, h2, p { margin-top: 0; }
+h1 {
+  max-width: 420px;
+  margin-bottom: 9px;
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-size: clamp(30px, 5vw, 42px);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  line-height: 1.08;
+}
+.intro-copy > p:last-child { max-width: 390px; margin-bottom: 0; color: #5f7971; font-size: 14px; line-height: 1.55; }
+
+.valley-art { position: absolute; inset: 0 0 0 52%; overflow: hidden; }
+.sun { position: absolute; top: 26px; right: 68px; font-size: 31px; }
+.cloud { position: absolute; top: 55px; left: 18%; font-size: 30px; opacity: .8; }
+.mountain { position: absolute; right: -25px; bottom: 42px; width: 280px; height: 150px; border-radius: 48% 52% 0 0; transform: rotate(-11deg); }
+.mountain-back { right: 100px; bottom: 35px; width: 220px; height: 110px; background: #badcc6; transform: rotate(12deg); }
+.mountain-front { background: #8fc5a6; }
+.river { position: absolute; right: -30px; bottom: -34px; width: 310px; height: 78px; border-radius: 50%; background: #79c7c1; transform: rotate(-12deg); box-shadow: inset 0 9px 0 #9cdbcf; }
+.tree { position: absolute; bottom: 49px; z-index: 1; font-size: 36px; }
+.tree-one { right: 152px; }
+.tree-two { right: 62px; bottom: 37px; font-size: 43px; }
+
+/* Tarjetas y barras que muestran el estado actual de la partida. */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr .62fr;
+  gap: 13px;
+  margin: 16px 0;
+}
+
+.status-card, .day-card {
+  min-width: 0;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 5px 16px #284d3510;
+}
+
+.status-heading { display: flex; align-items: center; gap: 11px; }
+.status-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; font-size: 19px; }
+.water-icon { background: #e8f4fb; }
+.nature-icon { background: #eaf5e9; }
+.status-label { margin: 0 0 2px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.status-value { margin: 0; color: var(--ink); font-family: "Nunito", "Segoe UI", sans-serif; font-size: 21px; font-weight: 900; line-height: 1.2; }
+.status-value small { margin-left: 3px; color: #91a49d; font-family: "DM Sans", "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; }
+.meter { height: 7px; overflow: hidden; margin-top: 13px; border-radius: 99px; background: #edf2ef; }
+.meter-fill { display: block; height: 100%; border-radius: inherit; transition: width .35s ease; }
+.water-fill { background: #50add0; }
+.nature-fill { background: #63b67c; }
+.day-card { display: flex; align-items: center; gap: 12px; }
+.day-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border-radius: 12px; background: #fff4dc; font-size: 18px; }
+
+/* Contenedor principal del reto y presentación de las opciones. */
+.mission-card {
+  min-height: 290px;
+  padding: 23px 26px 26px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 8px 24px #284d350d;
+}
+
+.mission-topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 21px; }
+.mission-tag { padding: 7px 10px; border-radius: 7px; color: var(--green-dark); background: #eaf5ee; font-size: 10px; }
+.mission-step { color: #91a49d; font-size: 11px; }
+.mission-copy { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+.mission-emoji { display: grid; width: 50px; height: 50px; flex: 0 0 auto; place-items: center; border-radius: 15px; background: #f0f7ed; font-size: 25px; }
+.mission-copy h2, .result-panel h2 { margin: 1px 0 5px; font-family: "Nunito", "Segoe UI", sans-serif; font-size: 22px; font-weight: 900; letter-spacing: -.025em; }
+.mission-copy p, .result-panel p { margin-bottom: 0; color: #6a8179; font-size: 14px; line-height: 1.5; }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+.choice-button {
+  display: flex;
+  min-height: 84px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 11px;
+  padding: 13px 14px;
+  border: 1px solid #e2ece5;
+  border-radius: 12px;
+  color: var(--ink);
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.choice-button:hover { transform: translateY(-2px); border-color: #9dcdb1; background: #f8fcf8; }
+.choice-button:focus-visible, .next-button:focus-visible { outline: 3px solid #96d9bc; outline-offset: 3px; }
+.choice-title { font-size: 13px; font-weight: 700; line-height: 1.35; }
+
+/* Resultado posterior a una respuesta y puntuación destacada. */
+.result-panel { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 14px; }
+.result-panel[hidden], .score-summary[hidden] { display: none; }
+.result-icon { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 14px; background: #eaf5ee; font-size: 22px; }
+.result-panel h2 { font-size: 20px; }
+.result-message { margin: 11px 0 0; color: #647d73; font-size: 12px; line-height: 1.5; }
+.score-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 13px; }
+.score-card { display: flex; min-width: 0; align-items: center; gap: 10px; padding: 11px 13px; border: 1px solid; border-radius: 13px; }
+.water-score { border-color: #d7eaf0; background: #f0f8fb; }
+.health-score { border-color: #dcecdf; background: #f2f8f1; }
+.score-emoji { font-size: 23px; }
+.score-copy { display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 5px; }
+.score-label { grid-column: 1 / -1; color: #688078; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+.score-value { font-family: "Nunito", "Segoe UI", sans-serif; font-size: 28px; font-weight: 900; line-height: 1.15; }
+.score-value.positive { color: #20815e; }
+.score-value.negative { color: #bd5b4b; }
+.score-value.neutral { color: #687b74; }
+.score-unit { color: #81958d; font-size: 10px; }
+.learning-tip { margin-top: 10px !important; padding: 9px 11px; border-radius: 9px; color: #547167 !important; background: #f3f8f3; font-size: 12px !important; }
+
+/* Botón para avanzar al siguiente día o reiniciar la aventura. */
+.next-button {
+  align-self: center;
+  padding: 11px 15px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: var(--green);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.next-button:hover { background: var(--green-dark); }
+
+.game-footer { display: flex; justify-content: space-between; gap: 12px; margin: 15px 3px 0; color: #81958d; font-size: 11px; }
+.game-footer strong { color: #5e786e; }
+.goal-highlight { margin: 16px 0 -3px; color: var(--green-dark); font-size: 16px; font-weight: 800; text-align: center; }
+.goal-highlight strong { color: var(--green); font-size: 18px; }
+
+/* Ajustes de distribución y tamaño para pantallas pequeñas. */
+@media (max-width: 650px) {
+  body { padding: 18px 14px 28px; }
+  .topbar { margin-bottom: 16px; }
+  .chapter-label { font-size: 9px; }
+  .intro { min-height: 220px; padding: 25px 22px; }
+  .intro-copy { width: 75%; }
+  .intro-copy > p:last-child { max-width: 270px; font-size: 13px; }
+  .valley-art { left: 43%; opacity: .8; }
+  .mountain { right: -100px; }
+  .mountain-back { right: 10px; }
+  .sun { right: 28px; }
+  .tree-one { right: 80px; }
+  .tree-two { right: 0; }
+  .dashboard { grid-template-columns: 1fr 1fr; gap: 9px; margin: 12px 0; }
+  .status-card, .day-card { padding: 12px; }
+  .day-card { grid-column: span 2; min-height: 62px; }
+  .mission-card { padding: 19px 17px 20px; }
+  .choices { grid-template-columns: 1fr; gap: 8px; }
+  .choice-button { min-height: 58px; flex-direction: row; align-items: center; padding: 11px 12px; }
+  .choice-title { max-width: 65%; }
+  .result-panel { grid-template-columns: auto 1fr; }
+  .score-summary { gap: 7px; }
+  .score-card { gap: 6px; padding: 9px 7px; }
+  .score-emoji { font-size: 19px; }
+  .score-value { font-size: 24px; }
+  .score-label { font-size: 8px; }
+  .next-button { grid-column: 2; justify-self: start; }
+  .game-footer { flex-direction: column; }
+}
+
+/* Reduce animaciones para personas que prefieren menos movimiento. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

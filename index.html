@@ -1,0 +1,245 @@
+<!-- Declara que el documento utiliza HTML5. -->
+<!doctype html>
+<!-- Inicia el documento HTML y establece el idioma español. -->
+<html lang="es">
+<!-- Abre la sección de metadatos y recursos del documento. -->
+<head>
+  <!-- Indica la codificación de caracteres como UTF-8. -->
+  <meta charset="utf-8">
+  <!-- Ajusta el diseño al ancho y la escala inicial del dispositivo. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Define el color de tema usado por navegadores compatibles. -->
+  <meta name="theme-color" content="#e9f5ef">
+  <!-- Describe el juego para buscadores y redes sociales. -->
+  <meta name="description" content="Una aventura para aprender a cuidar el agua y proteger el valle.">
+  <!-- Muestra el nombre del juego en la pestaña del navegador. -->
+  <title>Guardianes de la Gota</title>
+  <!-- Vincula la hoja de estilos visuales styles.css. -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Vincula game.js y demora su ejecución hasta cargar el documento. -->
+  <script src="game.js" defer></script>
+<!-- Cierra la sección de metadatos y recursos. -->
+</head>
+<!-- Inicia el contenido visible de la página. -->
+<body>
+  <!-- Agrupa toda la interfaz del juego dentro del elemento principal. -->
+  <main class="game-shell">
+    <!-- Contiene el encabezado superior con marca y capítulo. -->
+    <header class="topbar">
+      <!-- Crea el enlace principal que representa el nombre del juego. -->
+      <a class="brand" href="#" aria-label="Guardianes de la Gota, inicio">
+        <!-- Muestra el icono decorativo de una gota. -->
+        <span class="brand-icon" aria-hidden="true">💧</span>
+        <!-- Muestra el nombre completo, con énfasis en las últimas palabras. -->
+        <span>Guardianes <strong>de la Gota</strong></span>
+      <!-- Cierra el enlace principal. -->
+      </a>
+      <!-- Identifica la aventura y el valle activo. -->
+      <span class="chapter-label">AVENTURA · VALLE AZUL</span>
+    <!-- Cierra la barra superior. -->
+    </header>
+
+    <!-- Presenta la misión y muestra una ilustración decorativa del valle. -->
+    <section class="intro" aria-labelledby="game-title">
+      <!-- Contiene el texto principal de presentación. -->
+      <div class="intro-copy">
+        <!-- Indica la duración total de la misión. -->
+        <p class="eyebrow">UNA MISIÓN DE 7 DÍAS</p>
+        <!-- Muestra el título principal identificado para la sección introductoria. -->
+        <h1 id="game-title">Guardianes de la Gota</h1>
+        <!-- Explica brevemente el objetivo y el impacto de las decisiones. -->
+        <p>El valle cuenta contigo. Cuida cada gota, toma decisiones y devuelve la vida al valle.</p>
+      <!-- Cierra el contenedor del texto de introducción. -->
+      </div>
+      <!-- Agrupa elementos visuales decorativos del paisaje; no es contenido para lectores. -->
+      <div class="valley-art" aria-hidden="true">
+        <!-- Representa visualmente el sol del valle. -->
+        <span class="sun">☀️</span>
+        <!-- Dibuja la montaña situada detrás del paisaje principal. -->
+        <span class="mountain mountain-back"></span>
+        <!-- Dibuja la montaña que aparece en primer plano. -->
+        <span class="mountain mountain-front"></span>
+        <!-- Dibuja el río del valle. -->
+        <span class="river"></span>
+        <!-- Representa el primer árbol de la escena. -->
+        <span class="tree tree-one">🌲</span>
+        <!-- Representa el segundo árbol de la escena. -->
+        <span class="tree tree-two">🌳</span>
+        <!-- Representa una nube decorativa sobre el valle. -->
+        <span class="cloud">☁️</span>
+      <!-- Cierra el contenedor de ilustración del valle. -->
+      </div>
+    <!-- Cierra la sección de presentación. -->
+    </section>
+
+    <!-- Destaca la meta que debe alcanzar el jugador. -->
+    <div class="goal-highlight">Meta: <strong>80 de agua</strong> y <strong>90 de vida</strong>.</div>
+
+    <!-- Muestra los indicadores actuales de agua, salud y día. -->
+    <section class="dashboard" aria-label="Estado del valle">
+      <!-- Contiene el indicador de agua disponible. -->
+      <div class="status-card">
+        <!-- Agrupa el icono y los datos textuales del agua. -->
+        <div class="status-heading">
+          <!-- Muestra el icono decorativo de agua. -->
+          <span class="status-icon water-icon" aria-hidden="true">💧</span>
+          <!-- Agrupa la etiqueta y el valor numérico del agua. -->
+          <div>
+            <!-- Etiqueta la medida como agua disponible. -->
+            <p class="status-label">Agua disponible</p>
+            <!-- Presenta el valor actual y el máximo permitido. -->
+            <p class="status-value"><span id="water-value">68</span><small>/ 100</small></p>
+          <!-- Cierra el contenedor de etiqueta y valor. -->
+          </div>
+        <!-- Cierra el encabezado visual del estado del agua. -->
+        </div>
+        <!-- Representa gráficamente el agua disponible mediante una barra de progreso. -->
+        <div class="meter" role="progressbar" aria-label="Agua disponible" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" id="water-meter">
+          <!-- Contiene el relleno visual actualizado por game.js. -->
+          <span class="meter-fill water-fill" id="water-fill"></span>
+        <!-- Cierra la barra de progreso del agua. -->
+        </div>
+      <!-- Cierra la tarjeta de agua. -->
+      </div>
+      <!-- Contiene el indicador de salud ecológica del valle. -->
+      <div class="status-card">
+        <!-- Agrupa el icono y los datos textuales de la salud. -->
+        <div class="status-heading">
+          <!-- Muestra el icono decorativo de naturaleza. -->
+          <span class="status-icon nature-icon" aria-hidden="true">🌿</span>
+          <!-- Agrupa la etiqueta y el valor numérico de salud. -->
+          <div>
+            <!-- Etiqueta la medida como salud del valle. -->
+            <p class="status-label">Salud del valle</p>
+            <!-- Presenta el valor actual y el máximo permitido. -->
+            <p class="status-value"><span id="health-value">58</span><small>/ 100</small></p>
+          <!-- Cierra el contenedor de etiqueta y valor. -->
+          </div>
+        <!-- Cierra el encabezado visual del estado de salud. -->
+        </div>
+        <!-- Representa gráficamente la salud del valle mediante una barra de progreso. -->
+        <div class="meter" role="progressbar" aria-label="Salud del valle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" id="health-meter">
+          <!-- Contiene el relleno visual actualizado por game.js. -->
+          <span class="meter-fill nature-fill" id="health-fill"></span>
+        <!-- Cierra la barra de progreso de salud. -->
+        </div>
+      <!-- Cierra la tarjeta de salud. -->
+      </div>
+      <!-- Contiene el contador del día actual de la aventura. -->
+      <div class="day-card">
+        <!-- Muestra el icono decorativo de calendario. -->
+        <span class="day-icon" aria-hidden="true">🗓️</span>
+        <!-- Agrupa la etiqueta y el valor actual del día. -->
+        <div>
+          <!-- Etiqueta la medida como día. -->
+          <p class="status-label">Día</p>
+          <!-- Presenta el día actual y el total de días. -->
+          <p class="status-value"><span id="day-value">1</span><small>/ 7</small></p>
+        <!-- Cierra el contenedor de la etiqueta y el valor. -->
+        </div>
+      <!-- Cierra la tarjeta del día. -->
+      </div>
+    <!-- Cierra el panel de estado general. -->
+    </section>
+
+    <!-- Presenta dinámicamente el reto y el resultado obtenido por el jugador. -->
+    <section class="mission-card" aria-live="polite">
+      <!-- Agrupa la etiqueta del reto y su posición dentro de la misión. -->
+      <div class="mission-topline">
+        <!-- Identifica que el contenido actual corresponde al reto del día. -->
+        <span class="mission-tag" id="mission-tag">RETO DEL DÍA</span>
+        <!-- Informa qué reto se encuentra activo dentro del total. -->
+        <span class="mission-step" id="mission-step">01 — 07</span>
+      <!-- Cierra la línea superior de la misión. -->
+      </div>
+      <!-- Contiene el planteamiento y las opciones; game.js lo actualiza. -->
+      <div id="mission-content">
+        <!-- Agrupa el icono, título y descripción del reto. -->
+        <div class="mission-copy">
+          <!-- Muestra el emoji representativo del desafío actual. -->
+          <span class="mission-emoji" id="mission-emoji" aria-hidden="true">🛠️</span>
+          <!-- Agrupa el título y la descripción textual del reto. -->
+          <div>
+            <!-- Muestra el título del primer desafío de ejemplo. -->
+            <h2 id="mission-title">Una fuga en la plaza</h2>
+            <!-- Describe la situación que debe resolver el jugador. -->
+            <p id="mission-description">Una tubería rota lleva horas perdiendo agua. ¿Qué hará el equipo?</p>
+          <!-- Cierra el contenedor del título y la descripción. -->
+          </div>
+        <!-- Cierra la presentación textual del reto. -->
+        </div>
+        <!-- Contendrá los botones de decisión creados por game.js. -->
+        <div class="choices" id="choices" aria-label="Elige una acción"></div>
+      <!-- Cierra el contenedor dinámico del reto. -->
+      </div>
+      <!-- Este panel permanece oculto hasta que el jugador elige una respuesta. -->
+      <div class="result-panel" id="result-panel" hidden>
+        <!-- Muestra un icono relacionado con el resultado obtenido. -->
+        <span class="result-icon" id="result-icon" aria-hidden="true">✨</span>
+        <!-- Agrupa el título, puntuaciones, explicación y consejo del resultado. -->
+        <div>
+          <!-- Presenta el encabezado inicial del resultado. -->
+          <h2 id="result-title">¡Buena elección!</h2>
+          <!-- Muestra los cambios de agua y salud producidos por la decisión. -->
+          <div class="score-summary" id="score-summary" aria-label="Puntuación de esta decisión" hidden>
+            <!-- Agrupa la puntuación asociada al recurso de agua. -->
+            <div class="score-card water-score">
+              <!-- Muestra el emoji de agua junto a su puntuación. -->
+              <span class="score-emoji" aria-hidden="true">💧</span>
+              <!-- Contiene la etiqueta, valor y unidad de la puntuación de agua. -->
+              <div class="score-copy">
+                <!-- Identifica la puntuación como correspondiente al agua. -->
+                <span class="score-label">AGUA</span>
+                <!-- Contiene el cambio numérico de agua generado por la decisión. -->
+                <strong class="score-value" id="water-score">0</strong>
+                <!-- Indica que el número mostrado representa puntos. -->
+                <span class="score-unit">puntos</span>
+              <!-- Cierra el bloque textual de puntuación de agua. -->
+              </div>
+            <!-- Cierra la tarjeta de puntuación de agua. -->
+            </div>
+            <!-- Agrupa la puntuación asociada a la salud del valle. -->
+            <div class="score-card health-score">
+              <!-- Muestra el emoji de naturaleza junto a su puntuación. -->
+              <span class="score-emoji" aria-hidden="true">🌿</span>
+              <!-- Contiene la etiqueta, valor y unidad de la puntuación de salud. -->
+              <div class="score-copy">
+                <!-- Identifica la puntuación como correspondiente a la salud del valle. -->
+                <span class="score-label">SALUD DEL VALLE</span>
+                <!-- Contiene el cambio numérico de salud generado por la decisión. -->
+                <strong class="score-value" id="health-score">0</strong>
+                <!-- Indica que el número mostrado representa puntos. -->
+                <span class="score-unit">puntos</span>
+              <!-- Cierra el bloque textual de puntuación de salud. -->
+              </div>
+            <!-- Cierra la tarjeta de puntuación de salud. -->
+            </div>
+          <!-- Cierra el resumen de puntuaciones. -->
+          </div>
+          <!-- Muestra la explicación del resultado de la decisión. -->
+          <p id="result-message" class="result-message"></p>
+          <!-- Reserva el espacio para el consejo educativo generado por el juego. -->
+          <p class="learning-tip" id="learning-tip"></p>
+        <!-- Cierra el contenedor del contenido del resultado. -->
+        </div>
+        <!-- Permite avanzar al siguiente día mediante JavaScript. -->
+        <button class="next-button" id="next-button" type="button">Siguiente día <span aria-hidden="true">→</span></button>
+      <!-- Cierra el panel de resultado. -->
+      </div>
+    <!-- Cierra la tarjeta principal de misión. -->
+    </section>
+
+    <!-- Resume las reglas principales que acompañan al juego. -->
+    <footer class="game-footer">
+      <!-- Presenta una frase motivadora con un icono ecológico. -->
+      <span>🌱 Cada decisión suma.</span>
+      <!-- Explica consumo, selección de retos y condiciones necesarias para ganar. -->
+      <span>Cada día se consumen <strong>4 puntos de agua</strong>. Hay <strong>10 preguntas diferentes</strong> y cada partida elige 7 sin repetir. Los valores iniciales y los efectos son aleatorios.</span>
+    <!-- Cierra el pie de reglas del juego. -->
+    </footer>
+  <!-- Cierra el contenedor principal del juego. -->
+  </main>
+<!-- Cierra el contenido visible de la página. -->
+</body>
+<!-- Cierra el documento HTML. -->
+</html>
